@@ -1,0 +1,11 @@
+const jwt = require("jsonwebtoken");
+
+const generateAccessToken = () => {
+  return jwt.sign({}, process.env.JWT_ACCESS_SECRET, { expiresIn: "15m" });
+};
+
+const generateRefreshToken = () => {
+  return jwt.sign({}, process.env.JWT_REFRESH_SECRET, { expiresIn: "7d" });
+};
+
+module.exports = { generateAccessToken, generateRefreshToken };
